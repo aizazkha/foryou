@@ -1,0 +1,246 @@
+<html>
+<head>
+    <title>For Imane 💖</title>
+    <style>
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #ff66b2, 0 0 20px #ff66b2; }
+            50% { text-shadow: 0 0 20px #ff3399, 0 0 30px #ff3399, 0 0 40px #ff3399; }
+            100% { text-shadow: 0 0 10px #ff66b2, 0 0 20px #ff66b2; }
+        }
+        
+        body {
+            background: linear-gradient(45deg, #ff66b2, #ff99cc, #ff66b2);
+            text-align: center;
+            padding-top: 50px;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        .hearts {
+            position: fixed;
+            font-size: 20px;
+            animation: float 3s infinite ease-in-out;
+            z-index: -1;
+        }
+        
+        h1 {
+            color: #ff0066;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            animation: heartbeat 1s infinite, glow 2s infinite;
+            text-shadow: 3px 3px 0 #ff3399;
+        }
+        
+        h2 {
+            color: #990033;
+            font-size: 2em;
+            margin: 30px 0;
+            animation: float 4s infinite;
+        }
+        
+        .yes-btn {
+            padding: 20px 40px;
+            font-size: 1.8em;
+            background: linear-gradient(to bottom, #ff0066, #cc0052);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            box-shadow: 0 10px 20px rgba(255,0,102,0.3);
+            transition: all 0.3s;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(255,0,102,0.5);
+            background: linear-gradient(to bottom, #ff3399, #ff0066);
+        }
+        
+        .no-btn {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background: #cccccc;
+            color: #666;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .message {
+            color: #990033;
+            font-size: 1.5em;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 20px;
+            display: inline-block;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>💖 IMANE 💖</h1>
+    <h2>Will you be my Valentine? 💝</h2>
+    
+    <button class="yes-btn" onclick="sayYes()">YES! I'D LOVE TO! 🥰💕</button>
+    <br><br>
+    <button class="no-btn" onmouseover="runAway(this)" onclick="runAway(this)">
+        Maybe Later? 😅
+    </button>
+    
+    <div id="loveMessage" class="message"></div>
+    
+    <!-- Hidden Audio -->
+    <audio id="loveSong" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            for(let i = 0; i < 20; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'hearts';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.opacity = Math.random() * 0.7 + 0.3;
+                document.body.appendChild(heart);
+            }
+        }
+        
+        // Create falling petals
+        function createPetals() {
+            for(let i = 0; i < 50; i++) {
+                let petal = document.createElement('div');
+                petal.innerHTML = '🌸';
+                petal.style.position = 'fixed';
+                petal.style.top = '-50px';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                petal.style.opacity = Math.random() * 0.7 + 0.3;
+                petal.style.zIndex = '-1';
+                petal.style.animation = `fall ${Math.random() * 5 + 5}s linear ${Math.random() * 5}s infinite`;
+                document.body.appendChild(petal);
+            }
+        }
+        
+        // Add falling animation
+        let style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                0% { transform: translateY(-50px) rotate(0deg); }
+                100% { transform: translateY(100vh) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Say YES function
+        function sayYes() {
+            // Play music
+            document.getElementById('loveSong').play().catch(e => console.log("Music requires interaction first"));
+            
+            // Show message
+            let messages = [
+                "You've made me the happiest person! ❤️",
+                "This is the best day ever! 🌟",
+                "My heart is dancing with joy! 💃🕺",
+                "You're my dream come true! ✨",
+                "Let's make beautiful memories together! 📸"
+            ];
+            
+            let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('loveMessage').innerHTML = `
+                <h3>💝 You Said YES! 💝</h3>
+                <p>${randomMessage}</p>
+                <p style="font-size: 2em; margin-top: 10px;">💖💕💖💕💖</p>
+            `;
+            document.getElementById('loveMessage').style.display = 'block';
+            
+            // Create fireworks
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    let firework = document.createElement('div');
+                    firework.innerHTML = '🎆';
+                    firework.style.position = 'fixed';
+                    firework.style.left = Math.random() * 100 + 'vw';
+                    firework.style.top = Math.random() * 100 + 'vh';
+                    firework.style.fontSize = '40px';
+                    firework.style.zIndex = '1000';
+                    firework.style.animation = 'glow 1s';
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 1000);
+                }, i * 100);
+            }
+            
+            // Change background to celebration
+            document.body.style.background = 'linear-gradient(45deg, #ff0066, #ff9900, #ff0066)';
+            
+            // Change button text
+            document.querySelector('.yes-btn').innerHTML = "YOU SAID YES! 💝🎉";
+            document.querySelector('.yes-btn').style.animation = 'none';
+            document.querySelector('.yes-btn').style.transform = 'scale(1.2)';
+            
+            // Remove No button
+            document.querySelector('.no-btn').style.display = 'none';
+        }
+        
+        // Run away function for No button
+        function runAway(btn) {
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * (window.innerWidth - 200) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+            btn.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+            btn.style.transition = 'all 0.5s';
+            
+            // Change text sometimes
+            if(Math.random() > 0.7) {
+                let texts = ["Try again! 😅", "Oops! 😄", "Missed me! 🏃‍♂️", "Catch me if you can! 💨", "Too slow! 🐢"];
+                btn.innerHTML = texts[Math.floor(Math.random() * texts.length)];
+            }
+        }
+        
+        // Initialize effects
+        createHearts();
+        createPetals();
+        
+        // Click anywhere to add hearts
+        document.body.addEventListener('click', function(e) {
+            if(e.target.className !== 'yes-btn' && e.target.className !== 'no-btn') {
+                let heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = '30px';
+                heart.style.animation = 'float 2s forwards';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        });
+    </script>
+</body>
+</html>
